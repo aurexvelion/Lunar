@@ -1,8 +1,7 @@
-
 /* L.U.N.A.R. material tracker: mobile-first extension */
 [hidden]{display:none!important}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px;padding:5px;border:1px solid var(--line);background:#0e111a;border-radius:17px}
-.tab{border:0;background:transparent;border-radius:12px;color:var(--muted);padding:13px 8px;font-size:12px;font-weight:800;letter-spacing:.1em;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 20px;padding:5px;border:1px solid var(--line);background:#0e111a;border-radius:17px}
+.tab{border:0;background:transparent;border-radius:12px;color:var(--muted);padding:13px 5px;font-size:11px;font-weight:800;letter-spacing:.06em;cursor:pointer}
 .tab.active{color:#f5f6fb;background:#292d44;box-shadow:0 1px 12px #0709118a}
 .tab:focus-visible,.primaryBtn:focus-visible,.secondaryBtn:focus-visible,.characterOpen:focus-visible,.step:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .materialWelcome h2,.characterHead h2{font-size:25px;letter-spacing:-.03em;margin:10px 0}
@@ -42,4 +41,18 @@
 .step:active{background:#3d4663}
 .materialEmpty{color:var(--muted);text-align:center;border:1px dashed #343a50;border-radius:16px;padding:24px 14px;margin-top:14px;font-size:13px;line-height:1.5}
 .materialsCount{color:var(--muted);font-size:12px}
-@media(max-width:360px){.materialNumbers{gap:7px}.step{min-width:32px}.materialCard{padding:13px}}
+.resinIntro h2{font-size:23px;margin:9px 0}
+.resinIntro p{font-size:12px;color:var(--muted);line-height:1.55}
+.resinLegend{display:grid;gap:7px;margin-top:13px}
+.resinLegend span{font-size:11px;color:#c4c9dc;padding:8px 10px;background:#0b0e17;border:1px solid #252b3c;border-radius:9px}
+.resinDay{padding:15px}
+.resinDayHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+.resinDayHead b{display:block;margin-top:5px;font-size:14px}
+.resinProgress{font-size:11px;color:var(--accent2);background:#252b42;padding:5px 9px;border-radius:20px}
+.resinTask{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid #252a39;cursor:pointer}
+.resinTask input{width:17px;height:17px;margin:2px 0 0;accent-color:#a6afff;flex:none}
+.resinTask span{display:grid;gap:4px}
+.resinTask small{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.resinTask b{font-size:12px;line-height:1.4;font-weight:650}
+.resinTask.isDone b{text-decoration:line-through;color:#777f96}
+@media(max-width:360px){.materialNumbers{gap:7px}.step{min-width:32px}.materialCard{padding:13px}.tab{font-size:10px}}
