@@ -20,52 +20,20 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{
-  display:flex;
-  justify-content:center;
-  background:
-    radial-gradient(circle at 50% -8%,rgba(108,117,190,.20),transparent 31rem),
-    var(--bg);
-}
+body{display:flex;justify-content:center;background:radial-gradient(circle at 50% -8%,rgba(108,117,190,.20),transparent 31rem),var(--bg)}
 button,input{font:inherit}
-.app{
-  width:100%;
-  max-width:520px;
-  min-height:100vh;
-  padding:calc(env(safe-area-inset-top) + 24px) 16px calc(env(safe-area-inset-bottom) + 24px);
-}
+.app{width:100%;max-width:520px;min-height:100vh;padding:calc(env(safe-area-inset-top) + 24px) 16px calc(env(safe-area-inset-bottom) + 24px)}
 header{text-align:center;padding:6px 0 25px}
 .moon{font-size:29px;line-height:1;margin-bottom:9px;color:var(--accent2)}
 h1{margin:0;font-size:25px;letter-spacing:.36em;padding-left:.36em;font-weight:760}
 .tag{margin-top:7px;color:var(--muted);font-size:10px;letter-spacing:.17em;text-transform:uppercase}
-
-.card{
-  background:linear-gradient(180deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);
-  border-radius:21px;
-  padding:19px;
-  margin:12px 0;
-  box-shadow:0 14px 38px rgba(0,0,0,.16);
-}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:21px;padding:19px;margin:12px 0;box-shadow:0 14px 38px rgba(0,0,0,.16)}
 .label{color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
 .currentRow{display:flex;align-items:center;gap:11px;margin-top:10px}
 .gem{font-size:22px;color:var(--accent2)}
-#currentInput{
-  width:100%;
-  min-width:0;
-  border:0;
-  outline:0;
-  padding:0;
-  background:transparent;
-  color:var(--text);
-  font-size:38px;
-  line-height:1.15;
-  font-weight:800;
-  caret-color:var(--accent);
-}
+#currentInput{width:100%;min-width:0;border:0;outline:0;padding:0;background:transparent;color:var(--text);font-size:38px;line-height:1.15;font-weight:800;caret-color:var(--accent)}
 #currentInput::placeholder{color:#4e5569}
 .hint{margin-top:8px;color:var(--muted);font-size:11px}
-
 .goalTop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:10px}
 .value{font-size:25px;font-weight:800;line-height:1}
 .target{color:var(--muted);font-size:12px;white-space:nowrap}
@@ -74,127 +42,38 @@ h1{margin:0;font-size:25px;letter-spacing:.36em;padding-left:.36em;font-weight:7
 .meta{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--muted);font-size:11px}
 .complete{color:var(--good)}
 .note{text-align:center;color:#6f768b;font-size:10px;line-height:1.5;margin:16px 8px 0}
-.reset{
-  display:block;
-  margin:8px auto 0;
-  border:0;
-  background:none;
-  color:#777f96;
-  padding:7px 10px;
-  font-size:10px;
-  text-decoration:underline;
-  text-underline-offset:3px;
-}
+.reset{display:block;margin:8px auto 0;border:0;background:none;color:#777f96;padding:7px 10px;font-size:10px;text-decoration:underline;text-underline-offset:3px}
 .reset:active{opacity:.65}
-
-@media(max-width:360px){
-  #currentInput{font-size:33px}
-  .value{font-size:22px}
-}
+@media(max-width:390px){#currentInput{font-size:33px}.value{font-size:22px}}
 </style>
 <link rel="stylesheet" href="materials.css">
 </head>
 <body>
 <main class="app">
-  <header>
-    <div class="moon">☾</div>
-    <h1>L.U.N.A.R.</h1>
-    <div class="tag">Primogems &amp; character materials</div>
-  </header>
-
+  <header><div class="moon">☾</div><h1>L.U.N.A.R.</h1><div class="tag">Primogems &amp; character materials</div></header>
   <nav class="tabs" aria-label="Tracker sections">
     <button class="tab active" id="tabPrimos" type="button" aria-selected="true">✦ PRIMOGEMS</button>
     <button class="tab" id="tabMaterials" type="button" aria-selected="false">◇ MATERIALS</button>
+    <button class="tab" id="tabResinPlan" type="button" aria-selected="false">◷ RESIN PLAN</button>
   </nav>
-
   <div id="primosView" class="view">
-  <section class="card">
-    <div class="label">Current Primogems</div>
-    <div class="currentRow">
-      <div class="gem">✦</div>
-      <input id="currentInput" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Current Primogems">
-    </div>
-    <div class="hint">This is the only number you update.</div>
-  </section>
-
-  <section class="card">
-    <div class="label">Weekly Goal</div>
-    <div class="goalTop">
-      <div class="value" id="weeklyValue">0</div>
-      <div class="target">/ 1,600</div>
-    </div>
-    <div class="bar"><i class="fill" id="weeklyBar"></i></div>
-    <div class="meta">
-      <span id="weeklyPct">0%</span>
-      <span id="weeklyLeft">1,600 left</span>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="label">Grand Goal</div>
-    <div class="goalTop">
-      <div class="value" id="grandValue">0</div>
-      <div class="target">/ 200,000</div>
-    </div>
-    <div class="bar"><i class="fill" id="grandBar"></i></div>
-    <div class="meta">
-      <span id="grandPct">0%</span>
-      <span id="grandLeft">200,000 left</span>
-    </div>
-  </section>
-
-  <div class="note" id="weekNote"></div>
-  <button class="reset" id="resetWeek" type="button">Reset weekly starting point</button>
+    <section class="card"><div class="label">Current Primogems</div><div class="currentRow"><div class="gem">✦</div><input id="currentInput" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Current Primogems"></div><div class="hint">This is the only number you update.</div></section>
+    <section class="card"><div class="label">Weekly Goal</div><div class="goalTop"><div class="value" id="weeklyValue">0</div><div class="target">/ 1,600</div></div><div class="bar"><i class="fill" id="weeklyBar"></i></div><div class="meta"><span id="weeklyPct">0%</span><span id="weeklyLeft">1,600 left</span></div></section>
+    <section class="card"><div class="label">Grand Goal</div><div class="goalTop"><div class="value" id="grandValue">0</div><div class="target">/ 200,000</div></div><div class="bar"><i class="fill" id="grandBar"></i></div><div class="meta"><span id="grandPct">0%</span><span id="grandLeft">200,000 left</span></div></section>
+    <div class="note" id="weekNote"></div><button class="reset" id="resetWeek" type="button">Reset weekly starting point</button>
   </div>
-
   <div id="materialsView" class="view" hidden>
-    <section class="card materialWelcome" id="characterWelcome">
-      <div class="label">Character Farming</div>
-      <h2>Materials</h2>
-      <p>Make a section for each character. Enter what you need, update what you own, and see what remains.</p>
-      <form id="addCharacterForm" class="matForm">
-        <input id="characterNameInput" class="matInput" type="text" maxlength="60" placeholder="Character name (e.g. Vesna)" aria-label="New character name" autocomplete="off" required>
-        <button class="primaryBtn" type="submit">+ Add character</button>
-      </form>
+    <section class="card materialWelcome" id="characterWelcome"><div class="label">Character Farming</div><h2>Materials</h2><p>Make a section for each character. Enter what you need, update what you own, and see what remains.</p>
+      <form id="addCharacterForm" class="matForm"><input id="characterNameInput" class="matInput" type="text" maxlength="60" placeholder="Character name (e.g. Vesna)" aria-label="New character name" autocomplete="off" required><button class="primaryBtn" type="submit">+ Add character</button></form>
     </section>
     <div id="characterRoster"></div>
-
     <section id="characterDetails" hidden>
-      <div class="card characterHead">
-        <button id="backToCharacters" class="backButton" type="button">← All characters</button>
-        <div class="label">Material Tracker</div>
-        <h2 id="characterTitle"></h2>
-        <div class="subdued" id="characterSummary"></div>
-        <div class="statsLine">
-          <div class="label">Collection progress</div>
-          <div id="characterPercent" class="summaryPct">0%</div>
-        </div>
-        <div class="bar" id="characterProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <i class="fill" id="characterProgress"></i>
-        </div>
-      </div>
-
-      <section class="card">
-        <div class="label" style="margin-bottom:13px">Add a material</div>
-        <form id="addMaterialForm" class="matForm">
-          <input id="newMaterialName" class="matInput" type="text" maxlength="80" placeholder="Material name" aria-label="Material name" autocomplete="off" required>
-          <div class="twoFields">
-            <label><span class="formLabel">Total needed</span><input id="newMaterialRequired" class="matInput" type="number" min="1" max="999999999" step="1" inputmode="numeric" placeholder="63" required></label>
-            <label><span class="formLabel">Already owned</span><input id="newMaterialOwned" class="matInput" type="number" min="0" max="999999999" step="1" inputmode="numeric" value="0"></label>
-          </div>
-          <button class="primaryBtn" type="submit">+ Add material</button>
-        </form>
-      </section>
-
-      <div class="materialListLabel">
-        <h3>Materials</h3>
-        <span class="materialsCount" id="materialCount">0 total</span>
-      </div>
-      <div id="materialsList"></div>
+      <div class="card characterHead"><button id="backToCharacters" class="backButton" type="button">← All characters</button><div class="label">Material Tracker</div><h2 id="characterTitle"></h2><div class="subdued" id="characterSummary"></div><div class="statsLine"><div class="label">Collection progress</div><div id="characterPercent" class="summaryPct">0%</div></div><div class="bar" id="characterProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="fill" id="characterProgress"></i></div></div>
+      <section class="card"><div class="label" style="margin-bottom:13px">Add a material</div><form id="addMaterialForm" class="matForm"><input id="newMaterialName" class="matInput" type="text" maxlength="80" placeholder="Material name" aria-label="Material name" autocomplete="off" required><div class="twoFields"><label><span class="formLabel">Total needed</span><input id="newMaterialRequired" class="matInput" type="number" min="1" max="999999999" step="1" inputmode="numeric" placeholder="63" required></label><label><span class="formLabel">Already owned</span><input id="newMaterialOwned" class="matInput" type="number" min="0" max="999999999" step="1" inputmode="numeric" value="0"></label></div><button class="primaryBtn" type="submit">+ Add material</button></form></section>
+      <div class="materialListLabel"><h3>Materials</h3><span class="materialsCount" id="materialCount">0 total</span></div><div id="materialsList"></div>
     </section>
   </div>
+  <div id="resinPlanView" class="view" hidden></div>
 </main>
-<script src="app.js"></script>
-<script src="materials.js"></script>
-</body>
-</html>
+<script src="app.js"></script><script src="materials.js"></script><script src="resin-plan.js"></script>
+</body></html>
